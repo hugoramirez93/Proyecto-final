@@ -14,7 +14,7 @@ export class GameService {
       category: "Adventure",
       price: this.getRandomPrice(),
       imageUrl:
-        "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=300",
+        "https://i.blogs.es/15da49/zelda00/1366_2000.jpg",
     },
     {
       id: 2,
@@ -23,7 +23,7 @@ export class GameService {
       category: "RPG",
       price: this.getRandomPrice(),
       imageUrl:
-        "https://images.unsplash.com/photo-1605901309584-818e25960b8f?auto=format&fit=crop&q=80&w=300",
+        "https://image.api.playstation.com/vulcan/ap/rnd/202110/2000/YMUoJUYNX0xWk6eTKuZLr5Iw.jpg",
     },
     {
       id: 3,
@@ -32,7 +32,7 @@ export class GameService {
       category: "RPG",
       price: this.getRandomPrice(),
       imageUrl:
-        "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&q=80&w=300",
+        "https://image.api.playstation.com/vulcan/ap/rnd/202311/2812/ae84720b553c4ce943e9c342621b60f198beda0dbf533e21.jpg",
     },
     {
       id: 4,
@@ -50,7 +50,7 @@ export class GameService {
       category: "Action",
       price: this.getRandomPrice(),
       imageUrl:
-        "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=80&w=300",
+        "https://cdn1.epicgames.com/spt-assets/edaff839f0734d16bc89d2ddb1dc9339/steel-magnolia-15owu.jpg",
     },
     {
       id: 6,
@@ -59,7 +59,7 @@ export class GameService {
       category: "Platformer",
       price: this.getRandomPrice(),
       imageUrl:
-        "https://images.unsplash.com/photo-1560252118-63200ce88827?auto=format&fit=crop&q=80&w=300",
+        "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000001130/c42553b4fd0312c31e70ec7468c6c9bccd739f340152925b9600631f2d29f8b5",
     },
   ];
 
