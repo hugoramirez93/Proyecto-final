@@ -1,0 +1,75 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-white">Admin Dashboard</h2>
+        <button class="btn btn-success" (click)="showAddForm = !showAddForm">
+            <i class="bi bi-plus-lg"></i> {{ showAddForm ? 'Cancel' : 'Add New Game' }}
+        </button>
+    </div>
+
+    @if (showAddForm) {
+    <div class="card bg-secondary text-white mb-4 p-3 border-0">
+        <h4>Add Game</h4>
+        <form (ngSubmit)="onSubmit()" #gameForm="ngForm">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control" [(ngModel)]="newGame.title" name="title" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Category</label>
+                    <input type="text" class="form-control" [(ngModel)]="newGame.category" name="category" required>
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" [(ngModel)]="newGame.description" name="description"
+                        rows="2"></textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Price (Leave 0 for Random)</label>
+                    <input type="number" class="form-control" [(ngModel)]="newGame.price" name="price">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Image URL</label>
+                    <input type="text" class="form-control" [(ngModel)]="newGame.imageUrl" name="imageUrl">
+                </div>
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-primary" [disabled]="!gameForm.form.valid">Save Game</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (game of games$ | async; track game.id) {
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img [src]="game.imageUrl" class="rounded me-2"
+                                style="width: 40px; height: 40px; object-fit: cover;">
+                            {{game.title}}
+                        </div>
+                    </td>
+                    <td>{{game.category}}</td>
+                    <td>${{game.price}}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-danger" (click)="deleteGame(game.id)">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
