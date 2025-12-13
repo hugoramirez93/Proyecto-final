@@ -14,6 +14,7 @@ import { Observable } from "rxjs";
 export class AdminComponent implements OnInit {
   games$!: Observable<Game[]>;
   showAddForm = false;
+  editingGameId: number | null = null;
   newGame: Partial<Game> = {
     title: "",
     category: "",
@@ -30,10 +31,20 @@ export class AdminComponent implements OnInit {
 
   onSubmit(): void {
     if (this.newGame.title && this.newGame.category) {
-      this.gameService.addGame(this.newGame as Game);
+      if (this.editingGameId) {
+        this.gameService.updateGame(this.editingGameId, this.newGame as Game);
+      } else {
+        this.gameService.addGame(this.newGame as Game);
+      }
       this.showAddForm = false;
       this.resetForm();
     }
+  }
+
+  editGame(game: Game): void {
+    this.editingGameId = game.id;
+    this.newGame = { ...game };
+    this.showAddForm = true;
   }
 
   deleteGame(id: number): void {
@@ -43,6 +54,7 @@ export class AdminComponent implements OnInit {
   }
 
   resetForm(): void {
+    this.editingGameId = null;
     this.newGame = {
       title: "",
       category: "",

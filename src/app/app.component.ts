@@ -32,6 +32,11 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from "@angular/router";
                 >Admin</a
               >
             </li>
+            <li class="nav-item">
+              <a class="btn btn-outline-warning ms-2" routerLink="/auth">
+                <i class="bi bi-person-circle"></i> Login
+              </a>
+            </li>
           </ul>
         </div>
       </div>

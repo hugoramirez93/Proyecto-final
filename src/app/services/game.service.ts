@@ -41,7 +41,7 @@ export class GameService {
       category: "Simulation",
       price: this.getRandomPrice(),
       imageUrl:
-        "https://images.unsplash.com/photo-1587573089734-09cb69c0f2b4?auto=format&fit=crop&q=80&w=300",
+        "https://wallpapers.com/images/featured/fondos-de-minecraft-cfljc4haleghnajo.jpg",
     },
     {
       id: 5,

@@ -1,0 +1,87 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card bg-secondary text-white border-0 shadow-lg">
+                <div class="card-header bg-dark border-0 pt-4 pb-3">
+                    <ul class="nav nav-pills card-header-pills justify-content-center" id="pills-tab">
+                        <li class="nav-item">
+                            <button class="nav-link" [class.active]="isLoginMode" (click)="toggleMode(true)">
+                                Log In
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" [class.active]="!isLoginMode" (click)="toggleMode(false)">
+                                Sign Up
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body p-4">
+                    <h3 class="text-center mb-4">{{ isLoginMode ? 'Welcome Back!' : 'Create Account' }}</h3>
+
+                    <form (ngSubmit)="onSubmit()" #authForm="ngForm">
+                        <!-- Nickname Field (Both modes or just Register? User asked for nickname field. Usually Login is Email/User + Pass. Let's include Nickname in Register, and maybe Email/Nickname in Login) -->
+                        <!-- User Request: "fields of correo, nickname, password y confirm password" -->
+
+                        @if (!isLoginMode) {
+                        <div class="mb-3">
+                            <label class="form-label">Nickname</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-secondary text-white"><i
+                                        class="bi bi-person"></i></span>
+                                <input type="text" class="form-control bg-dark text-white border-secondary"
+                                    [(ngModel)]="authData.nickname" name="nickname" required placeholder="GamerTag123">
+                            </div>
+                        </div>
+                        }
+
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-secondary text-white"><i
+                                        class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control bg-dark text-white border-secondary"
+                                    [(ngModel)]="authData.email" name="email" required email
+                                    placeholder="name@example.com">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-secondary text-white"><i
+                                        class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control bg-dark text-white border-secondary"
+                                    [(ngModel)]="authData.password" name="password" required minlength="6"
+                                    placeholder="******">
+                            </div>
+                        </div>
+
+                        @if (!isLoginMode) {
+                        <div class="mb-4">
+                            <label class="form-label">Confirm Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-secondary text-white"><i
+                                        class="bi bi-lock-fill"></i></span>
+                                <input type="password" class="form-control bg-dark text-white border-secondary"
+                                    [(ngModel)]="authData.confirmPassword" name="confirmPassword" required
+                                    placeholder="******">
+                            </div>
+                            @if (authData.password !== authData.confirmPassword && authData.confirmPassword) {
+                            <div class="form-text text-danger">Passwords do not match.</div>
+                            }
+                        </div>
+                        }
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-warning fw-bold"
+                                [disabled]="!authForm.form.valid || (!isLoginMode && authData.password !== authData.confirmPassword)">
+                                {{ isLoginMode ? 'Log In' : 'Sign Up' }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

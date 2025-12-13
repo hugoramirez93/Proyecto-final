@@ -8,7 +8,7 @@
 
     @if (showAddForm) {
     <div class="card bg-secondary text-white mb-4 p-3 border-0">
-        <h4>Add Game</h4>
+        <h4>{{ editingGameId ? 'Edit Game' : 'Add Game' }}</h4>
         <form (ngSubmit)="onSubmit()" #gameForm="ngForm">
             <div class="row g-3">
                 <div class="col-md-6">
@@ -33,7 +33,9 @@
                     <input type="text" class="form-control" [(ngModel)]="newGame.imageUrl" name="imageUrl">
                 </div>
                 <div class="col-12 text-end">
-                    <button type="submit" class="btn btn-primary" [disabled]="!gameForm.form.valid">Save Game</button>
+                    <button type="submit" class="btn btn-primary" [disabled]="!gameForm.form.valid">
+                        {{ editingGameId ? 'Update Game' : 'Save Game' }}
+                    </button>
                 </div>
             </div>
         </form>
@@ -63,6 +65,9 @@
                     <td>{{game.category}}</td>
                     <td>${{game.price}}</td>
                     <td>
+                        <button class="btn btn-sm btn-outline-warning me-2" (click)="editGame(game)">
+                            <i class="bi bi-pencil"></i> Edit
+                        </button>
                         <button class="btn btn-sm btn-outline-danger" (click)="deleteGame(game.id)">
                             <i class="bi bi-trash"></i> Delete
                         </button>
