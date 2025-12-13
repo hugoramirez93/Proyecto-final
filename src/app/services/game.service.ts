@@ -13,8 +13,7 @@ export class GameService {
       description: "An open-world action-adventure game.",
       category: "Adventure",
       price: this.getRandomPrice(),
-      imageUrl:
-        "https://i.blogs.es/15da49/zelda00/1366_2000.jpg",
+      imageUrl: "https://i.blogs.es/15da49/zelda00/1366_2000.jpg",
     },
     {
       id: 2,
@@ -63,9 +62,19 @@ export class GameService {
     },
   ];
 
-  private gamesSubject = new BehaviorSubject<Game[]>(this.games);
+  private gamesSubject: BehaviorSubject<Game[]>;
+  private readonly STORAGE_KEY = "games_data";
 
-  constructor() {}
+  constructor() {
+    const savedGames = localStorage.getItem(this.STORAGE_KEY);
+    if (savedGames) {
+      this.games = JSON.parse(savedGames);
+    } else {
+      // Save initial mock data if empty
+      this.saveToStorage();
+    }
+    this.gamesSubject = new BehaviorSubject<Game[]>(this.games);
+  }
 
   getGames(): Observable<Game[]> {
     return this.gamesSubject.asObservable();
@@ -78,20 +87,29 @@ export class GameService {
     if (!game.imageUrl) game.imageUrl = "https://via.placeholder.com/300";
 
     this.games.push(game);
-    this.gamesSubject.next(this.games);
+    this.updateState();
   }
 
   updateGame(id: number, updatedGame: Game): void {
     const index = this.games.findIndex((g) => g.id === id);
     if (index !== -1) {
       this.games[index] = { ...updatedGame, id };
-      this.gamesSubject.next(this.games);
+      this.updateState();
     }
   }
 
   deleteGame(id: number): void {
     this.games = this.games.filter((g) => g.id !== id);
+    this.updateState();
+  }
+
+  private updateState(): void {
     this.gamesSubject.next(this.games);
+    this.saveToStorage();
+  }
+
+  private saveToStorage(): void {
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.games));
   }
 
   private getRandomPrice(): number {
